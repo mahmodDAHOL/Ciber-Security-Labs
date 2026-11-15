@@ -187,6 +187,14 @@ def lab12_sha256(answer):
     return answer.strip().lower() == h.lower()
 
 
+def lab13_ans():
+    return json.loads(docker_exec("lab13-localstack", "cat", "/tmp/.lab13_answers.json"))
+
+
+def lab13_field(key):
+    return lambda answer: answer.strip() == lab13_ans().get(key, "\x00").strip()
+
+
 def key_equals(field):
     def check(answer):
         return answer.strip().lower() == lab05_key()[field].strip().lower()
@@ -304,6 +312,14 @@ LABS = {
         "5": ("Static analysis: decode the base64 payload -> flag", lab12_field("payload_flag"), 2),
         "6": ("Persistence: the backdoor account the attacker added", lab12_field("persist_user", ci=True), 2),
     }),
+    "13": ("Cloud Security: AWS S3, Secrets & SSM Enumeration", 5, {
+        "1": ("Recon: number of S3 buckets in the account", fixed("3"), 2),
+        "2": ("Misconfigured public S3 bucket -> leaked note flag", lab13_field("s3_public"), 3),
+        "3": ("Sensitive S3 backup object -> flag", lab13_field("s3_backup"), 3),
+        "4": ("Secrets Manager: stored secret -> flag", lab13_field("secret"), 3),
+        "5": ("SSM Parameter Store (SecureString) -> flag", lab13_field("ssm"), 2),
+        "6": ("The AWS model splitting security duties (cloud vs customer)", hash_is("sharedresponsibility", "sharedresponsibilitymodel", "sharedresponsibilaty"), 1),
+    }),
 }
 
 # Roadmap tracker task ids (p<phase index>t<task index>, 0-based) ticked when a lab is fully solved
@@ -319,6 +335,7 @@ ROADMAP = {
     "10": ["p4t3"],  # Phase 5: Docker security (capabilities, escapes, CIS)
     "11": ["p5t1", "p5t3"],  # Phase 6: SAST (Bandit) + supply chain (gitleaks, pip-audit)
     "12": ["p6t3", "p6t4"],  # Phase 7: DFIR basics + malware analysis intro
+    "13": ["p4t1", "p4t2"],  # Phase 5: AWS IAM/S3 misconfig + cloud enumeration (CloudGoat-style)
 }
 
 

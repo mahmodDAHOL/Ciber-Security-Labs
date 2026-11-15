@@ -1,0 +1,32 @@
+name: lab13-cloud
+
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: lab13-localstack
+    environment:
+      - SERVICES=s3,secretsmanager,ssm,iam,sts
+      - DEBUG=0
+    volumes:
+      - ./setup/init.sh:/etc/localstack/init/ready.d/init.sh:ro   # runs when LocalStack is ready
+    networks:
+      - labnet
+
+  attacker:
+    build: ./attacker
+    container_name: lab13-attacker
+    depends_on:
+      - localstack
+    environment:
+      - AWS_ACCESS_KEY_ID=AKIALEAKED4NORTHWIND     # "leaked" creds (LocalStack accepts any)
+      - AWS_SECRET_ACCESS_KEY=leakedsecretkey00000000000000000000000
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - AWS_PAGER=                                  # disable the CLI pager (no 'less' in this slim image)
+    command: ["sleep", "infinity"]
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    driver: bridge

@@ -119,10 +119,20 @@ window.LAB_PROGRESS = {
       "done": 6,
       "tasks": 6,
       "last": "2026-11-14 17:00"
+    },
+    {
+      "id": "13",
+      "title": "Cloud Security: AWS S3, Secrets & SSM Enumeration",
+      "phase": 5,
+      "score": 14,
+      "max": 14,
+      "done": 6,
+      "tasks": 6,
+      "last": "2026-11-15 10:51"
     }
   ],
-  "score": 160,
-  "max": 160,
+  "score": 174,
+  "max": 174,
   "roadmap": [
     "p0t7",
     "p0t4",
@@ -137,7 +147,9 @@ window.LAB_PROGRESS = {
     "p5t1",
     "p5t3",
     "p6t3",
-    "p6t4"
+    "p6t4",
+    "p4t1",
+    "p4t2"
   ],
-  "updated": "2026-11-14 17:00"
+  "updated": "2026-11-15 10:52"
 };
