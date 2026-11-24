@@ -1,0 +1,91 @@
+# Northwind workloads + a deliberately over-permissioned service account (the lab's foothold).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: northwind
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-credentials
+  namespace: northwind
+type: Opaque
+stringData:
+  username: erp_app
+  flag: FLAG{k8s_secret_7c3e9a21}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: northwind
+data:
+  log_level: info
+  recovery_flag: FLAG{k8s_cm_4f8b1d60}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-api
+  namespace: northwind
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: billing-api}
+  template:
+    metadata:
+      labels: {app: billing-api}
+    spec:
+      containers:
+      - name: api
+        image: busybox:1.36
+        command: ["sh", "-c", "sleep infinity"]
+        env:
+        - name: VAULT_TOKEN
+          value: FLAG{k8s_env_2a9d7e14}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dev-sa
+  namespace: northwind
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dev-sa-token
+  namespace: northwind
+  annotations:
+    kubernetes.io/service-account.name: dev-sa
+type: kubernetes.io/service-account-token
+---
+# MISCONFIG: this role is far too broad for a "dev" account — read all secrets, and CREATE pods + exec.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: dev-role
+  namespace: northwind
+rules:
+- apiGroups: [""]
+  resources: ["secrets", "configmaps", "pods", "pods/log"]
+  verbs: ["get", "list"]
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["create", "delete"]
+- apiGroups: [""]
+  resources: ["pods/exec"]
+  verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-binding
+  namespace: northwind
+subjects:
+- kind: ServiceAccount
+  name: dev-sa
+  namespace: northwind
+roleRef:
+  kind: Role
+  name: dev-role
+  apiGroup: rbac.authorization.k8s.io

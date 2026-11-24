@@ -1,0 +1,22 @@
+# Seeds a flag onto the NODE filesystem so the pod-to-node escape (hostPath) has a target to reach.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed-node-flag
+  namespace: kube-system
+spec:
+  backoffLimit: 4
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: seed
+        image: busybox:1.36
+        command: ["sh", "-c", "mkdir -p /host/opt && echo 'FLAG{k8s_node_e51c8b37}' > /host/opt/k8s_node_flag && chmod 644 /host/opt/k8s_node_flag && echo seeded"]
+        volumeMounts:
+        - name: host
+          mountPath: /host
+      volumes:
+      - name: host
+        hostPath:
+          path: /

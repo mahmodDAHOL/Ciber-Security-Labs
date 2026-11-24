@@ -27,8 +27,9 @@ submit flags and answers, and `check.py` checks them against the running lab and
 | [11](lab11-devsecops/README.md) | DevSecOps: SAST (Bandit), secret scanning (gitleaks), dependency CVEs (pip-audit), code review | 6 | Done 14/14 · report complete (review) |
 | [12](lab12-dfir/README.md) | DFIR: Linux host forensics, timeline, static malware analysis, IOCs, persistence hunting | 7 | Done 14/14 · report pending |
 | [13](lab13-cloud-aws/README.md) | Cloud security (AWS/LocalStack): S3 misconfig, Secrets Manager, SSM, enumeration with leaked keys | 5 | Done 14/14 · report pending |
+| [14](lab14-kubernetes/README.md) | Kubernetes security (k3s): RBAC abuse, secret theft, pod-to-node escape via hostPath | 5 | Done 14/14 · report pending |
 
-Planned: Kubernetes security (P5), and more.
+Every roadmap lab topic is now covered. Remaining roadmap items are non-lab (GRC docs, job-readiness).
 
 ## Rules
 - Attack only these lab containers, or platforms that authorize it (TryHackMe, HTB, PortSwigger).

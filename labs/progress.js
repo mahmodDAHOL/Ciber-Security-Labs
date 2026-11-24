@@ -129,10 +129,20 @@ window.LAB_PROGRESS = {
       "done": 6,
       "tasks": 6,
       "last": "2026-11-15 10:51"
+    },
+    {
+      "id": "14",
+      "title": "Kubernetes Security: RBAC Abuse & Pod-to-Node Escape",
+      "phase": 5,
+      "score": 14,
+      "max": 14,
+      "done": 6,
+      "tasks": 6,
+      "last": "2026-11-24 09:29"
     }
   ],
-  "score": 174,
-  "max": 174,
+  "score": 188,
+  "max": 188,
   "roadmap": [
     "p0t7",
     "p0t4",
@@ -149,7 +159,9 @@ window.LAB_PROGRESS = {
     "p6t3",
     "p6t4",
     "p4t1",
-    "p4t2"
+    "p4t2",
+    "p4t5",
+    "p4t6"
   ],
-  "updated": "2026-11-15 10:52"
+  "updated": "2026-11-24 09:29"
 };

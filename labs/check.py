@@ -195,6 +195,31 @@ def lab13_field(key):
     return lambda answer: answer.strip() == lab13_ans().get(key, "\x00").strip()
 
 
+def _lab14_kubectl(*args):
+    return docker_exec("lab14-k3s", "kubectl", *args)
+
+
+def lab14_secret_flag(answer):
+    import base64
+    b = _lab14_kubectl("get", "secret", "db-credentials", "-n", "northwind", "-o", "jsonpath={.data.flag}")
+    return answer.strip() == base64.b64decode(b).decode().strip()
+
+
+def lab14_cm_flag(answer):
+    v = _lab14_kubectl("get", "configmap", "app-config", "-n", "northwind", "-o", "jsonpath={.data.recovery_flag}")
+    return answer.strip() == v.strip()
+
+
+def lab14_env_flag(answer):
+    v = _lab14_kubectl("get", "deploy", "billing-api", "-n", "northwind",
+                       "-o", "jsonpath={.spec.template.spec.containers[*].env[*].value}")
+    return answer.strip() == v.strip()
+
+
+def lab14_node_flag(answer):
+    return answer.strip() == docker_exec("lab14-k3s", "cat", "/opt/k8s_node_flag").strip()
+
+
 def key_equals(field):
     def check(answer):
         return answer.strip().lower() == lab05_key()[field].strip().lower()
@@ -320,6 +345,14 @@ LABS = {
         "5": ("SSM Parameter Store (SecureString) -> flag", lab13_field("ssm"), 2),
         "6": ("The AWS model splitting security duties (cloud vs customer)", hash_is("sharedresponsibility", "sharedresponsibilitymodel", "sharedresponsibilaty"), 1),
     }),
+    "14": ("Kubernetes Security: RBAC Abuse & Pod-to-Node Escape", 5, {
+        "1": ("Read a Kubernetes Secret (base64-decoded) -> flag", lab14_secret_flag, 3),
+        "2": ("Read a ConfigMap -> flag", lab14_cm_flag, 2),
+        "3": ("Secret in a running pod's environment -> flag", lab14_env_flag, 3),
+        "4": ("Pod-to-node escape via a hostPath pod -> node flag", lab14_node_flag, 4),
+        "5": ("The pods verb your over-permissioned SA shouldn't have (enabled the escape)", fixed("create"), 1),
+        "6": ("ATT&CK technique for Escape to Host", hash_is("t1611"), 1),
+    }),
 }
 
 # Roadmap tracker task ids (p<phase index>t<task index>, 0-based) ticked when a lab is fully solved
@@ -336,6 +369,7 @@ ROADMAP = {
     "11": ["p5t1", "p5t3"],  # Phase 6: SAST (Bandit) + supply chain (gitleaks, pip-audit)
     "12": ["p6t3", "p6t4"],  # Phase 7: DFIR basics + malware analysis intro
     "13": ["p4t1", "p4t2"],  # Phase 5: AWS IAM/S3 misconfig + cloud enumeration (CloudGoat-style)
+    "14": ["p4t5", "p4t6"],  # Phase 5: Kubernetes security + Kubernetes Goat-style attacks
 }
 
 
