@@ -79,4 +79,4 @@ Flask/SQLite, HTML/JS.**
 - Interview question bank with worked answers: [`labs/INTERVIEW-PREP.md`](labs/INTERVIEW-PREP.md).
 
 ## Contact
-Mahmod Aldahol · *(add LinkedIn / email / blog here)*
+Mahmod Aldahol · mahmodaldahol010@gmail.com
