@@ -25,7 +25,7 @@ submit flags and answers, and `check.py` checks them against the running lab and
 | [09](lab09-active-directory/README.md) | Active Directory: domain enumeration, password spraying, SMB/LDAP initial access | 4 | Done 14/14 · report complete (review) |
 | [10](lab10-container-escape/README.md) | Container escape: mounted docker.sock, privileged, capabilities, secret exposure | 5 | Done 14/14 · report complete (review) |
 | [11](lab11-devsecops/README.md) | DevSecOps: SAST (Bandit), secret scanning (gitleaks), dependency CVEs (pip-audit), code review | 6 | Done 14/14 · report complete (review) |
-| [12](lab12-dfir/README.md) | DFIR: Linux host forensics, timeline, static malware analysis, IOCs, persistence hunting | 7 | Done 14/14 · report pending |
+| [12](lab12-dfir/README.md) | DFIR: Linux host forensics, timeline, static malware analysis, IOCs, persistence hunting | 7 | Done 14/14 · report drafted (add your notes) |
 | [13](lab13-cloud-aws/README.md) | Cloud security (AWS/LocalStack): S3 misconfig, Secrets Manager, SSM, enumeration with leaked keys | 5 | Done 14/14 · report drafted (add your notes) |
 | [14](lab14-kubernetes/README.md) | Kubernetes security (k3s): RBAC abuse, secret theft, pod-to-node escape via hostPath | 5 | Done 14/14 · report drafted (add your notes) |
 | [15](lab15-dast-zap/README.md) | DAST: dynamic scanning of a running app (Nikto + Wapiti) — headers, cookie, XSS, SQLi | 6 | Done 14/14 · report drafted (add your notes) |
