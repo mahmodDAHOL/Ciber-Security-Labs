@@ -1,9 +1,9 @@
 # Cybersecurity Hands-On Lab Portfolio
 
-**14 self-built, Dockerized security labs** spanning the full offensive **and** defensive spectrum —
+**15 self-built, Dockerized security labs** spanning the full offensive **and** defensive spectrum —
 network recon, Linux attack & hardening, web (OWASP Top 10), Active Directory, cloud (AWS), Kubernetes,
-container escape, DevSecOps, and digital forensics. Each lab is a real, runnable environment I designed,
-exploited, and then documented in a professional report.
+container escape, DevSecOps (SAST + DAST), and digital forensics. Each lab is a real, runnable environment I
+designed, exploited, and then documented in a professional report.
 
 > Built by **Mahmod Aldahol** — BS in IT, hands-on background in Python, Linux, Docker, and ERPNext,
 > transitioning into security. Everything here is my own work: the vulnerable environments, the exploitation,
@@ -23,9 +23,9 @@ exploited, and then documented in a professional report.
 | **Active Directory** | unauth enumeration, password spraying, SMB/LDAP looting, Kerberos recon | 09 |
 | **Cloud (AWS)** | S3 misconfig, Secrets Manager / SSM, enumeration with leaked keys | 13 |
 | **Containers & Kubernetes** | Docker socket / privileged escape; K8s RBAC abuse + pod-to-node escape | 10, 14 |
-| **DevSecOps** | SAST (Bandit), secret scanning (gitleaks), dependency CVEs (pip-audit) | 11 |
+| **DevSecOps** | SAST (Bandit), secret scanning (gitleaks), dependency CVEs (pip-audit); **DAST** (Nikto/Wapiti) | 11, 15 |
 | **DFIR / forensics** | host timeline, static malware analysis, IOCs, persistence hunting | 12 |
-| **Reporting** | 14 professional pentest / incident reports mapped to OWASP & MITRE ATT&CK | all |
+| **Reporting** | 15 professional pentest / incident reports mapped to OWASP & MITRE ATT&CK | all |
 
 Frameworks used throughout: **OWASP Top 10**, **OWASP API Security Top 10**, **MITRE ATT&CK**, **CWE**,
 CIS Benchmarks, PICERL incident response.
@@ -50,6 +50,7 @@ CIS Benchmarks, PICERL incident response.
 | 12 | Digital Forensics (DFIR) | timeline, static malware analysis, IOCs | strings, sha256sum, find |
 | 13 | Cloud Security (AWS) | S3 misconfig, Secrets Manager, SSM | aws CLI, LocalStack |
 | 14 | Kubernetes Security | RBAC abuse, secret theft, pod-to-node escape | kubectl, k3s |
+| 15 | DAST (Dynamic Scanning) | scan a running app: headers, cookie, XSS, SQLi | Nikto, Wapiti |
 
 Each lab has its own `README.md` (scenario, tasks, resources) and a `report.md` (my findings write-up).
 Full index: [`labs/README.md`](labs/README.md).

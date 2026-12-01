@@ -9,12 +9,12 @@ section. Everything here maps to work in this repo, so you can defend every bull
 ## Projects — headline entry (put this on every version of the resume)
 
 **Cybersecurity Hands-On Lab Portfolio** — *self-directed · 2026* · [github.com/mahmodDAHOL/Ciber-Security-Labs]
-- Designed, built, and solved **14 containerized security labs** (Docker Compose) spanning offensive and
-  defensive security: network recon, Linux/AD/cloud/container/Kubernetes attacks, SIEM detection, threat
-  hunting, and DFIR — **188/188** self-graded points.
+- Designed, built, and solved **15 containerized security labs** (Docker Compose) spanning offensive and
+  defensive security: network recon, Linux/AD/cloud/container/Kubernetes attacks, web (SAST + DAST), SIEM
+  detection, threat hunting, and DFIR — **202/202** self-graded points.
 - Engineered an **automated Python grading engine** that validates answers against live containers (reads flags,
   replays attacks, computes hashes, checks running config) and an interactive progress tracker.
-- Authored **14 professional security reports** (finding, severity, proof-of-concept, impact, remediation)
+- Authored **15 professional security reports** (finding, severity, proof-of-concept, impact, remediation)
   mapped to **OWASP Top 10, OWASP API Top 10, MITRE ATT&CK, and CWE**.
 
 ---
@@ -78,6 +78,6 @@ Bash, Linux, SQL · **Frameworks:** OWASP, MITRE ATT&CK, CWE, NIST/PICERL incide
 - **Junior Pentester / Red Team:** lead with Offensive; keep the reporting bullet prominent (reports are the
   real deliverable) and 1–2 blue-team bullets.
 - **Cloud Security:** lead with Cloud/DevSecOps + the AWS, container, and Kubernetes bullets.
-- Add real metrics where you can ("14 labs," "188/188 lab points," "14 reports") — concrete numbers beat
+- Add real metrics where you can ("15 labs," "202/202 lab points," "15 reports") — concrete numbers beat
   adjectives.
 - Link the GitHub repo and 2–3 flagship `report.md` files directly.
