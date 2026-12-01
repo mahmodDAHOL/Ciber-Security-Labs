@@ -1,0 +1,21 @@
+name: lab15-dast
+
+services:
+  target:
+    build: ./target
+    container_name: lab15-target
+    networks:
+      - labnet
+
+  scanner:
+    build: ./scanner
+    container_name: lab15-scanner
+    depends_on:
+      - target
+    command: ["sleep", "infinity"]   # stay up so you can run scans on demand
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    driver: bridge

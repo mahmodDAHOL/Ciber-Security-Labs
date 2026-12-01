@@ -353,6 +353,17 @@ LABS = {
         "5": ("The pods verb your over-permissioned SA shouldn't have (enabled the escape)", fixed("create"), 1),
         "6": ("ATT&CK technique for Escape to Host", hash_is("t1611"), 1),
     }),
+    "15": ("DAST: Dynamic Scanning with Nikto & Wapiti", 6, {
+        "1": ("Server banner: the web-app version it discloses", fixed("1.0", "northwindstore/1.0", "northwindstore 1.0"), 2),
+        "2": ("Insecure session cookie: the security flag it's missing", fixed("httponly", "http only", "httponly flag"), 2),
+        "3": ("Name one security header the scan reports as missing", fixed(
+            "content-security-policy", "csp", "x-content-type-options", "x-frame-options",
+            "strict-transport-security", "hsts", "referrer-policy", "permissions-policy"), 2),
+        "4": ("The active vulnerability Wapiti confirms (class)", hash_is(
+            "xss", "crosssitescripting", "reflectedxss", "reflectedcrosssitescripting"), 3),
+        "5": ("The injectable parameter (XSS + SQL injection both go through it)", fixed("q"), 3),
+        "6": ("What does DAST stand for?", hash_is("dynamicapplicationsecuritytesting", "dast"), 2),
+    }),
 }
 
 # Roadmap tracker task ids (p<phase index>t<task index>, 0-based) ticked when a lab is fully solved
@@ -370,6 +381,7 @@ ROADMAP = {
     "12": ["p6t3", "p6t4"],  # Phase 7: DFIR basics + malware analysis intro
     "13": ["p4t1", "p4t2"],  # Phase 5: AWS IAM/S3 misconfig + cloud enumeration (CloudGoat-style)
     "14": ["p4t5", "p4t6"],  # Phase 5: Kubernetes security + Kubernetes Goat-style attacks
+    "15": ["p5t2"],  # Phase 6: DAST (dynamic scanning of a running app)
 }
 
 

@@ -28,6 +28,7 @@ submit flags and answers, and `check.py` checks them against the running lab and
 | [12](lab12-dfir/README.md) | DFIR: Linux host forensics, timeline, static malware analysis, IOCs, persistence hunting | 7 | Done 14/14 · report pending |
 | [13](lab13-cloud-aws/README.md) | Cloud security (AWS/LocalStack): S3 misconfig, Secrets Manager, SSM, enumeration with leaked keys | 5 | Done 14/14 · report drafted (add your notes) |
 | [14](lab14-kubernetes/README.md) | Kubernetes security (k3s): RBAC abuse, secret theft, pod-to-node escape via hostPath | 5 | Done 14/14 · report drafted (add your notes) |
+| [15](lab15-dast-zap/README.md) | DAST: dynamic scanning of a running app (Nikto + Wapiti) — headers, cookie, XSS, SQLi | 6 | Done 14/14 · report pending |
 
 Every roadmap lab topic is now covered. Remaining roadmap items are non-lab (GRC docs, job-readiness).
 

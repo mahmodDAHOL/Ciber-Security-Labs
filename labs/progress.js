@@ -139,10 +139,20 @@ window.LAB_PROGRESS = {
       "done": 6,
       "tasks": 6,
       "last": "2026-11-24 09:29"
+    },
+    {
+      "id": "15",
+      "title": "DAST: Dynamic Scanning with Nikto & Wapiti",
+      "phase": 6,
+      "score": 14,
+      "max": 14,
+      "done": 6,
+      "tasks": 6,
+      "last": "2026-12-01 13:14"
     }
   ],
-  "score": 188,
-  "max": 188,
+  "score": 202,
+  "max": 202,
   "roadmap": [
     "p0t7",
     "p0t4",
@@ -161,7 +171,8 @@ window.LAB_PROGRESS = {
     "p4t1",
     "p4t2",
     "p4t5",
-    "p4t6"
+    "p4t6",
+    "p5t2"
   ],
-  "updated": "2026-11-24 09:29"
+  "updated": "2026-12-01 13:15"
 };
