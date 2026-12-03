@@ -1,0 +1,21 @@
+name: lab16-ssrf
+
+services:
+  web:
+    build: ./web
+    container_name: lab16-web
+    ports:
+      - "8090:80"          # the preview app you attack: http://localhost:8090
+    networks:
+      - labnet
+
+  metadata:
+    build: ./metadata
+    container_name: lab16-metadata
+    # NO host port — internal only. Reachable from the web app as http://metadata (SSRF target).
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    driver: bridge

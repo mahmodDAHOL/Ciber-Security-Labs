@@ -220,6 +220,10 @@ def lab14_node_flag(answer):
     return answer.strip() == docker_exec("lab14-k3s", "cat", "/opt/k8s_node_flag").strip()
 
 
+def lab16_flag(container, path):
+    return lambda answer: answer.strip() == docker_exec(container, "cat", path).strip()
+
+
 def key_equals(field):
     def check(answer):
         return answer.strip().lower() == lab05_key()[field].strip().lower()
@@ -364,6 +368,14 @@ LABS = {
         "5": ("The injectable parameter (XSS + SQL injection both go through it)", fixed("q"), 3),
         "6": ("What does DAST stand for?", hash_is("dynamicapplicationsecuritytesting", "dast"), 2),
     }),
+    "16": ("SSRF: Server-Side Request Forgery", 3, {
+        "1": ("SSRF to the internal metadata service -> flag", lab16_flag("lab16-metadata", "/srv/.meta_flag"), 2),
+        "2": ("SSRF -> cloud IAM credentials from the metadata endpoint -> flag", lab16_flag("lab16-metadata", "/srv/.iam_flag"), 3),
+        "3": ("file:// SSRF -> read a local server file -> flag", lab16_flag("lab16-web", "/srv/secret.txt"), 3),
+        "4": ("Bypass the localhost filter to reach the internal admin -> flag", lab16_flag("lab16-web", "/srv/.admin_flag"), 4),
+        "5": ("The vulnerable request parameter", fixed("url"), 1),
+        "6": ("OWASP Top 10 (2021) category ID for SSRF", hash_is("a10", "a10:2021", "a102021", "a102021"), 1),
+    }),
 }
 
 # Roadmap tracker task ids (p<phase index>t<task index>, 0-based) ticked when a lab is fully solved
@@ -382,6 +394,7 @@ ROADMAP = {
     "13": ["p4t1", "p4t2"],  # Phase 5: AWS IAM/S3 misconfig + cloud enumeration (CloudGoat-style)
     "14": ["p4t5", "p4t6"],  # Phase 5: Kubernetes security + Kubernetes Goat-style attacks
     "15": ["p5t2"],  # Phase 6: DAST (dynamic scanning of a running app)
+    "16": ["p5t5"],  # Phase 6 (bonus): SSRF — secure code review topic (injection/SSRF)
 }
 
 

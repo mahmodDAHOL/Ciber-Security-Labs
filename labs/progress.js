@@ -149,10 +149,20 @@ window.LAB_PROGRESS = {
       "done": 6,
       "tasks": 6,
       "last": "2026-12-01 13:14"
+    },
+    {
+      "id": "16",
+      "title": "SSRF: Server-Side Request Forgery",
+      "phase": 3,
+      "score": 14,
+      "max": 14,
+      "done": 6,
+      "tasks": 6,
+      "last": "2026-12-03 19:00"
     }
   ],
-  "score": 202,
-  "max": 202,
+  "score": 216,
+  "max": 216,
   "roadmap": [
     "p0t7",
     "p0t4",
@@ -172,7 +182,8 @@ window.LAB_PROGRESS = {
     "p4t2",
     "p4t5",
     "p4t6",
-    "p5t2"
+    "p5t2",
+    "p5t5"
   ],
-  "updated": "2026-12-01 13:15"
+  "updated": "2026-12-03 19:00"
 };
