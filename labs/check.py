@@ -224,6 +224,43 @@ def lab16_flag(container, path):
     return lambda answer: answer.strip() == docker_exec(container, "cat", path).strip()
 
 
+# ---- Lab 17: XSS & CSRF (flags are exfiltrated to the attacker collector) ----
+def lab17_log():
+    r = run("lab17-collector", "cat", "/srv/collector.log")
+    if r.returncode != 0:
+        return ""
+    import urllib.parse
+    # flags may arrive URL-encoded (encodeURIComponent) - decode so braces match
+    return urllib.parse.unquote(r.stdout)
+
+
+def lab17_flags():
+    r = run("lab17-web", "cat", "/srv/flags.json")
+    try:
+        return json.loads(r.stdout)
+    except Exception:
+        return {}
+
+
+def lab17_xss(key):
+    """Pass when the real flag was exfiltrated to the collector AND submitted correctly."""
+    def check(answer):
+        flag = lab17_flags().get(key, "")
+        return bool(flag) and flag in lab17_log() and answer.strip() == flag
+    return check
+
+
+def lab17_csrf():
+    def check(answer):
+        flag = lab17_flags().get("csrf", "")
+        if not flag:
+            return False
+        email = (run("lab17-web", "cat", "/srv/email").stdout or "").strip()
+        changed = email not in ("", "admin@northwind.local")
+        return changed and flag in lab17_log() and answer.strip() == flag
+    return check
+
+
 def key_equals(field):
     def check(answer):
         return answer.strip().lower() == lab05_key()[field].strip().lower()
@@ -375,6 +412,15 @@ LABS = {
         "4": ("Bypass the localhost filter to reach the internal admin -> flag", lab16_flag("lab16-web", "/srv/.admin_flag"), 4),
         "5": ("The vulnerable request parameter", fixed("url"), 1),
         "6": ("OWASP Top 10 (2021) category ID for SSRF", hash_is("a10", "a10:2021", "a102021", "a102021"), 1),
+    }),
+    "17": ("XSS & CSRF: Cross-Site Scripting and Request Forgery", 3, {
+        "1": ("Reflected XSS -> steal the admin's auth cookie -> flag", lab17_xss("reflected"), 3),
+        "2": ("Stored XSS -> exfiltrate the admin dashboard secret -> flag", lab17_xss("stored"), 3),
+        "3": ("CSRF -> change the admin's account email -> flag", lab17_csrf(), 3),
+        "4": ("DOM-based XSS -> exfiltrate the client-side secret -> flag", lab17_xss("dom"), 2),
+        "5": ("Cookie attribute that would stop the Task 1 cookie theft", fixed("httponly", "http-only", "http only"), 1),
+        "6": ("One control that stops the Task 3 CSRF", fixed("csrf token", "anti-csrf token", "synchronizer token", "samesite", "samesite=strict", "samesite strict", "csrf-token", "anti-csrf", "csrf tokens"), 1),
+        "7": ("OWASP Top 10 (2021) category ID that now includes XSS", hash_is("a03", "a03:2021", "a032021"), 1),
     }),
 }
 

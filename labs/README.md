@@ -29,9 +29,10 @@ submit flags and answers, and `check.py` checks them against the running lab and
 | [13](lab13-cloud-aws/README.md) | Cloud security (AWS/LocalStack): S3 misconfig, Secrets Manager, SSM, enumeration with leaked keys | 5 | Done 14/14 · report drafted (add your notes) |
 | [14](lab14-kubernetes/README.md) | Kubernetes security (k3s): RBAC abuse, secret theft, pod-to-node escape via hostPath | 5 | Done 14/14 · report drafted (add your notes) |
 | [15](lab15-dast-zap/README.md) | DAST: dynamic scanning of a running app (Nikto + Wapiti) — headers, cookie, XSS, SQLi | 6 | Done 14/14 · report drafted (add your notes) |
-| [16](lab16-ssrf/README.md) | SSRF: internal-service reach, cloud IAM-credential theft, file:// read, filter bypass (OWASP A10) *(bonus)* | 3 | Assigned |
+| [16](lab16-ssrf/README.md) | SSRF: internal-service reach, cloud IAM-credential theft, file:// read, filter bypass (OWASP A10) *(bonus)* | 3 | Done 14/14 |
+| [17](lab17-xss-csrf/README.md) | XSS & CSRF: reflected/stored/DOM XSS + CSRF against a real headless-browser victim (OWASP A03, CWE-352) *(bonus)* | 3 | Assigned |
 
-Every roadmap lab topic is covered (Lab 16 SSRF is a bonus beyond the plan). Remaining roadmap items are non-lab (GRC docs, job-readiness).
+Every roadmap lab topic is covered (Labs 16 SSRF and 17 XSS/CSRF are bonuses beyond the plan). Remaining roadmap items are non-lab (GRC docs, job-readiness).
 
 ## Rules
 - Attack only these lab containers, or platforms that authorize it (TryHackMe, HTB, PortSwigger).

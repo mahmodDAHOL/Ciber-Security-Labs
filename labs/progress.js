@@ -159,10 +159,20 @@ window.LAB_PROGRESS = {
       "done": 6,
       "tasks": 6,
       "last": "2026-12-03 19:00"
+    },
+    {
+      "id": "17",
+      "title": "XSS & CSRF: Cross-Site Scripting and Request Forgery",
+      "phase": 3,
+      "score": 14,
+      "max": 14,
+      "done": 7,
+      "tasks": 7,
+      "last": "2026-12-06 14:30"
     }
   ],
-  "score": 216,
-  "max": 216,
+  "score": 230,
+  "max": 230,
   "roadmap": [
     "p0t7",
     "p0t4",
@@ -185,5 +195,5 @@ window.LAB_PROGRESS = {
     "p5t2",
     "p5t5"
   ],
-  "updated": "2026-12-03 19:00"
+  "updated": "2026-12-06 14:30"
 };

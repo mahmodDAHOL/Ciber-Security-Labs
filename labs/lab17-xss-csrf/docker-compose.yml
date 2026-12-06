@@ -1,0 +1,25 @@
+services:
+  web:
+    build: ./web
+    container_name: lab17-web
+    networks: [labnet]
+    ports:
+      - "8091:80"
+
+  collector:
+    build: ./collector
+    container_name: lab17-collector
+    networks: [labnet]
+    ports:
+      - "8092:80"
+
+  bot:
+    build: ./bot
+    container_name: lab17-bot
+    networks: [labnet]
+    depends_on: [web, collector]
+    restart: unless-stopped
+
+networks:
+  labnet:
+    driver: bridge
