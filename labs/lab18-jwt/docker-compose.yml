@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./api
+    container_name: lab18-api
+    networks: [labnet]
+    ports:
+      - "8093:80"
+
+  attacker:
+    build: ./attacker
+    container_name: lab18-attacker
+    networks: [labnet]
+    depends_on: [api]
+
+networks:
+  labnet:
+    driver: bridge

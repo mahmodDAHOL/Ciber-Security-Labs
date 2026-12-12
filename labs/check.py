@@ -261,6 +261,18 @@ def lab17_csrf():
     return check
 
 
+# ---- Lab 18: JWT & API auth (flag revealed only by a correctly forged token) ----
+def lab18_flag(key):
+    def check(answer):
+        r = run("lab18-api", "cat", "/srv/flags.json")
+        try:
+            f = json.loads(r.stdout)
+        except Exception:
+            return False
+        return answer.strip() == f.get(key, "\0")
+    return check
+
+
 def key_equals(field):
     def check(answer):
         return answer.strip().lower() == lab05_key()[field].strip().lower()
@@ -421,6 +433,14 @@ LABS = {
         "5": ("Cookie attribute that would stop the Task 1 cookie theft", fixed("httponly", "http-only", "http only"), 1),
         "6": ("One control that stops the Task 3 CSRF", fixed("csrf token", "anti-csrf token", "synchronizer token", "samesite", "samesite=strict", "samesite strict", "csrf-token", "anti-csrf", "csrf tokens"), 1),
         "7": ("OWASP Top 10 (2021) category ID that now includes XSS", hash_is("a03", "a03:2021", "a032021"), 1),
+    }),
+    "18": ("JWT & API Authentication Attacks", 3, {
+        "1": ("alg:none - forge an unsigned admin token (v1) -> flag", lab18_flag("alg_none"), 3),
+        "2": ("Weak HMAC secret - crack it and forge an admin token (v2) -> flag", lab18_flag("weak_secret"), 3),
+        "3": ("RS256->HS256 key confusion - sign with the public key (v3) -> flag", lab18_flag("key_confusion"), 4),
+        "4": ("JWTs are signed, not encrypted - read the hidden claim -> flag", lab18_flag("readable"), 2),
+        "5": ("OWASP API Top 10 (2023) category ID for broken authentication", hash_is("api2", "api2:2023", "api22023"), 1),
+        "6": ("CWE id for a JWT signature not being verified (alg confusion)", fixed("cwe-347", "347", "cwe347", "cwe 347"), 1),
     }),
 }
 

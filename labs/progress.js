@@ -169,10 +169,20 @@ window.LAB_PROGRESS = {
       "done": 7,
       "tasks": 7,
       "last": "2026-12-06 14:30"
+    },
+    {
+      "id": "18",
+      "title": "JWT & API Authentication Attacks",
+      "phase": 3,
+      "score": 14,
+      "max": 14,
+      "done": 6,
+      "tasks": 6,
+      "last": "2026-12-12 14:58"
     }
   ],
-  "score": 230,
-  "max": 230,
+  "score": 244,
+  "max": 244,
   "roadmap": [
     "p0t7",
     "p0t4",
@@ -195,5 +205,5 @@ window.LAB_PROGRESS = {
     "p5t2",
     "p5t5"
   ],
-  "updated": "2026-12-06 14:30"
+  "updated": "2026-12-12 14:58"
 };

@@ -30,9 +30,10 @@ submit flags and answers, and `check.py` checks them against the running lab and
 | [14](lab14-kubernetes/README.md) | Kubernetes security (k3s): RBAC abuse, secret theft, pod-to-node escape via hostPath | 5 | Done 14/14 · report drafted (add your notes) |
 | [15](lab15-dast-zap/README.md) | DAST: dynamic scanning of a running app (Nikto + Wapiti) — headers, cookie, XSS, SQLi | 6 | Done 14/14 · report drafted (add your notes) |
 | [16](lab16-ssrf/README.md) | SSRF: internal-service reach, cloud IAM-credential theft, file:// read, filter bypass (OWASP A10) *(bonus)* | 3 | Done 14/14 |
-| [17](lab17-xss-csrf/README.md) | XSS & CSRF: reflected/stored/DOM XSS + CSRF against a real headless-browser victim (OWASP A03, CWE-352) *(bonus)* | 3 | Assigned |
+| [17](lab17-xss-csrf/README.md) | XSS & CSRF: reflected/stored/DOM XSS + CSRF against a real headless-browser victim (OWASP A03, CWE-352) *(bonus)* | 3 | Done 14/14 |
+| [18](lab18-jwt/README.md) | JWT & API auth: alg:none, weak-secret cracking, RS256→HS256 key confusion, JWT-is-not-encryption (OWASP API2, CWE-347) *(bonus)* | 3 | Assigned |
 
-Every roadmap lab topic is covered (Labs 16 SSRF and 17 XSS/CSRF are bonuses beyond the plan). Remaining roadmap items are non-lab (GRC docs, job-readiness).
+Every roadmap lab topic is covered (Labs 16 SSRF, 17 XSS/CSRF, and 18 JWT are bonuses beyond the plan). Remaining roadmap items are non-lab (GRC docs, job-readiness).
 
 ## Rules
 - Attack only these lab containers, or platforms that authorize it (TryHackMe, HTB, PortSwigger).
